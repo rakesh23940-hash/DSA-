@@ -1,32 +1,29 @@
 class Solution {
 public:
-    int maxSubarray(vector<int>& nums) {
-        int currSum = nums[0];
-        int maxSum = nums[0];
-
-        for (int i = 1; i < nums.size(); i++) {
-            currSum = max(nums[i], currSum + nums[i]);
-            maxSum = max(maxSum, currSum);
+        int maxsubarray(vector<int>&nums){
+        int currsum = nums[0];
+        int maxsum = nums[0];
+        for(int i=1;i<nums.size();i++){
+            currsum = max(nums[i],currsum+nums[i]);
+            maxsum = max(maxsum,currsum);
         }
-
-        return maxSum;
+        return maxsum;
     }
-        int minSubarray(vector<int>& nums) {
-        int currSum = nums[0];
-        int minSum = nums[0];
-
-        for (int i = 1; i < nums.size(); i++) {
-            currSum = min(nums[i], currSum + nums[i]);
-            minSum = min(minSum, currSum);
+        int minsubarray(vector<int>&nums){
+        int currsum = nums[0];
+        int minsum = nums[0];
+        for(int i=1;i<nums.size();i++){
+            currsum = min(nums[i],currsum+nums[i]);
+            minsum = min(minsum,currsum);
         }
-
-        return minSum;
+        return minsum;
     }
 
     int maxAbsoluteSum(vector<int>& nums) {
-        int mx = maxSubarray(nums);
-        int mn = minSubarray(nums);
+        int maxsum = maxsubarray(nums);
+        int minsum = minsubarray(nums);
 
-        return max(abs(mx), abs(mn));
+        return max(maxsum,abs(minsum));
+
     }
 };
