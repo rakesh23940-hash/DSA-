@@ -1,57 +1,38 @@
 class Solution {
 public:
-
-    int findMax(vector<int>& weights) {
-        int maxi = INT_MIN;
-
-        for(int i = 0; i < weights.size(); i++) {
-            maxi = max(maxi, weights[i]);
-        }
-
-        return maxi;
-    }
-
-    int calculateDays(vector<int>& weights, int capacity) {
-        int days = 1;
-        int currentWeight = 0;
-
-        for(int i = 0; i < weights.size(); i++) {
-
-            if(currentWeight + weights[i] <= capacity) {
-                currentWeight += weights[i];
-            }
-            else {
-                days++;
-                currentWeight = weights[i];
-            }
-        }
-
-        return days;
-    }
-
     int shipWithinDays(vector<int>& weights, int days) {
-
-        int low = findMax(weights);
-
-        int high = 0;
-        for(int i=0;i<weights.size();i++) {
-            high += weights[i];
+        int n = weights.size();
+        int maxi = 0;
+        int sum = 0;
+        for(int i=0;i<n ;i++){
+            maxi = max(maxi,weights[i]);
+            sum+=weights[i];
         }
-
-        while(low <= high) {
-
+        int low = maxi;
+        int high = sum;
+        while(low<=high){
             int mid = low + (high - low) / 2;
+            int daysNeeded = 1;
+            int currentWeight = 0;
 
-            int daysNeeded = calculateDays(weights, mid);
+            for(int i=0;i<n;i++){
+                if(currentWeight+weights[i]<=mid){
+                    currentWeight+=weights[i];
+                }
+                else{
+                    daysNeeded++;
+                    currentWeight = weights[i];
+                }
+            }
+            if(daysNeeded <= days){
+                high = mid-1;
+            }
+            else{
+                low = mid+1;
+            }
 
-            if(daysNeeded <= days) {
-                high = mid - 1;
-            }
-            else {
-                low = mid + 1;
-            }
         }
-
         return low;
+        
     }
 };
