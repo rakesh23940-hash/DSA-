@@ -1,33 +1,36 @@
 class Solution {
 public:
-int countPartitions(vector<int> &a, int maxSum) {
-    int n = a.size();
-    int partitions = 1;
-    long long subarraySum = 0;
-    for (int i = 0; i < n; i++) {
-        if (subarraySum + a[i] <= maxSum) {
-            subarraySum += a[i];
-        }
-        else {
-            partitions++;
-            subarraySum = a[i];
-        }
-    }
-    return partitions;
-}
     int splitArray(vector<int>& nums, int k) {
-    int low = *max_element(nums.begin(), nums.end());
-    int high = accumulate(nums.begin(), nums.end(), 0);
-    while (low <= high) {
-        int mid = (low + high) / 2;
-        int partitions = countPartitions(nums, mid);
-        if (partitions > k) {
-            low = mid + 1;
+        
+        int n = nums.size();
+        int maxi = 0;
+        int sum = 0;
+        for(int i=0;i<n;i++){
+            maxi = max(maxi,nums[i]);
+            sum+=nums[i];
         }
-        else {
-            high = mid - 1;
+        int low = maxi;
+        int high = sum;
+        while(low<=high){
+            int mid = low+(high-low)/2;
+            int subarrays = 1;
+            int currsum = 0;
+            for(int i=0;i<n;i++){
+                if(currsum+nums[i] <=mid){
+                    currsum+=nums[i];
+                }
+                else{
+                    subarrays++;
+                    currsum = nums[i];
+                }
+            }
+            if(subarrays <=k){
+                high = mid-1;
+            }
+            else{
+                low=mid+1;
+            }
         }
+        return low;
     }
-    return low;
-}
 };
