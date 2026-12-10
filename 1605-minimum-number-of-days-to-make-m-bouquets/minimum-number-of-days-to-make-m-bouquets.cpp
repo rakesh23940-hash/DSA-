@@ -1,16 +1,5 @@
 class Solution {
 public:
-    int findMax(vector<int>& bloomDay) {
-        int n = bloomDay.size();
-        int maxi = 0;
-
-        for(int i = 0; i < n; i++) {
-            maxi = max(maxi, bloomDay[i]);
-        }
-
-        return maxi;
-    }
-
     bool canmake(vector<int>& bloomDay, int days, int m, int k) {
         int flowers = 0;
         int bouquets = 0;
@@ -40,7 +29,7 @@ public:
         }
 
         int low = 1;
-        int high = findMax(bloomDay);
+        int high = *max_element(bloomDay.begin(),bloomDay.end());
 
         while(low <= high) {
             int mid = low + (high - low) / 2;
