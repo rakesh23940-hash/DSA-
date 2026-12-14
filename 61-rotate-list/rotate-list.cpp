@@ -1,16 +1,16 @@
 class Solution {
 public:
     ListNode* rotateRight(ListNode* head, int k) {
-
-        if(head == NULL || head->next == NULL)
+        if(head == NULL || head->next == NULL || k == 0){
             return head;
+        }
 
-        ListNode* Last = head;
+        ListNode* tail = head;
         int n = 1;
 
-        while(Last->next != NULL){
+        while(tail->next != NULL){
+            tail = tail->next;
             n++;
-            Last = Last->next;
         }
 
         k = k % n;
@@ -19,23 +19,17 @@ public:
             return head;
         }
 
-        int count = 1;
-        ListNode* t = head;
+        ListNode* newTail = head;
 
-        while(t != NULL){
-            if(count == (n - k))
-                break;
-
-            count++;
-            t = t->next;
+        for(int i = 1; i < n - k; i++){
+            newTail = newTail->next;
         }
 
-        Last->next = head;
+        ListNode* newHead = newTail->next;
 
-        ListNode* res = t->next;
+        tail->next = head;
+        newTail->next = NULL;
 
-        t->next = NULL;
-
-        return res;
+        return newHead;
     }
 };
