@@ -11,35 +11,30 @@
 class Solution {
 public:
     bool isPalindrome(ListNode* head) {
-        if(head==nullptr || head->next==nullptr){
-            return true;
-        }
         ListNode*slow = head;
         ListNode*fast = head;
-        while(fast!=nullptr && fast->next!=nullptr){
-            slow=slow->next;
+        while(fast != NULL && fast->next != NULL){
+            slow = slow->next;
             fast = fast->next->next;
         }
-        if(fast!=nullptr){
-            slow=slow->next;
-        }
-        ListNode*prev = nullptr;
         ListNode*curr = slow;
-        while(curr!=nullptr){
-            ListNode*nextNode=curr->next;
-            curr->next=prev;
+        ListNode*prev = NULL;
+        while(curr!=NULL){
+            ListNode*NextNode = curr->next;
+            curr->next = prev;
             prev = curr;
-            curr=nextNode;
+            curr = NextNode;
         }
-        ListNode*left = head;
-        ListNode*right = prev;
-        while(right !=nullptr){
-            if(left->val!=right->val){
+        ListNode*first = head;
+        ListNode*second = prev;
+        while(second!=NULL){
+            if(first->val != second->val){
                 return false;
             }
-            left = left->next;
-            right = right->next;
+            first = first->next;
+            second = second->next;
         }
         return true;
+
     }
 };
